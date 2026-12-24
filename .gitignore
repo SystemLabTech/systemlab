@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# --- SystemLab ---------------------------------------------------------
+# Editor settings stay on each developer's machine.
+.idea/
+.vscode/
+
+# Secrets: broker logins and passwords live in .env, never in git.
+# (.env and .envrc are also ignored in the Python section above.)
+.env.*
+!.env.example
+
+# Claude Code: personal overrides only; the shared settings.json is committed.
+.claude/settings.local.json
+
+# Market data never enters the repository. Ticks live in a folder outside
+# the repo (decision D4); these cover accidental local copies.
+data/
+ticks/
+*.parquet
+
+# Episode media (voice, clips, Resolve projects) lives outside this repo.
+episodes/
+

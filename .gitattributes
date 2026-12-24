@@ -1,0 +1,12 @@
+# Store every text file with Linux line endings (LF), whatever OS edits it.
+# Without this, Windows checkouts show files as "modified" when nobody
+# changed a character: only the invisible line endings differ.
+* text=auto eol=lf
+
+# Binary files: never touch their bytes.
+*.parquet binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.wav binary
+*.mp3 binary
