@@ -1,0 +1,67 @@
+# pyproject.toml: one file for everything about the project.
+# Metadata, dependencies and the settings of every tool live here,
+# so there is no pile of separate config files to keep in sync.
+
+[project]
+name = "systemlab"
+# 0.0.x during Phase 1; the first release, v0.1, closes Foundations.
+version = "0.0.1"
+description = "A professional-grade trading system for retail traders, built from scratch as a teaching project."
+license = "Apache-2.0"
+readme = "README.md"
+authors = [{ name = "SystemLab" }]
+# Pinned to the newest Python on purpose; .python-version picks the exact one.
+requires-python = ">=3.15"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.178.0", # property tests: generated inputs hunt for the case you forgot
+    "pre-commit>=4.7.0", # runs the checks below before every commit
+    "pytest>=9.2.0",   # tests
+    "pytest-asyncio>=1.5.0",  # tests for async code (the whole system is async)
+    "ruff>=0.17.8",   # lint and format
+    "ty>=1.5.0",     # type checker
+]
+
+# --- ruff: how the code looks ---------------------------------------------
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle: basic style errors and warnings
+    "F",        # pyflakes: unused imports, undefined names
+    "I",        # isort: import order
+    "B",        # bugbear: likely bugs
+    "UP",       # pyupgrade: modern syntax for our Python version
+    "SIM",      # simplifications
+    "N",        # naming conventions
+    "ASYNC",    # async pitfalls, such as blocking calls inside async code
+    "DTZ",      # no naive datetimes: every timestamp must carry a time zone
+    "PT",       # pytest style
+    "RUF",      # ruff's own rules
+]
+
+# --- ty: what things are ----------------------------------------------------
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.terminal]
+# A warning is still a problem; fail the check on it.
+error-on-warning = true
+# --- pytest: what the code does ---------------------------------------------
+[tool.pytest]
+testpaths = ["tests"]
+# Fail on typos in markers and config instead of silently ignoring them.
+strict = true
+# pytest-asyncio: each async test gets a fresh event loop, so tests never leak
+# state into each other through a shared loop.
+asyncio_default_fixture_loop_scope = "function"
+
+
